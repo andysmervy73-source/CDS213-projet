@@ -22,3 +22,13 @@ Prix moyen : 203000
 Prix moyen au m2 : 2617
 Prix minimum : 120000
 Prix maximum : 310000
+## Installation
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+```
+## Tests
+```bash
+pytest
+```

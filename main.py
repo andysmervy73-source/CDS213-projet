@@ -1,34 +1,22 @@
-import csv
+# On importe nos propres fonctions depuis le package "maisons"
+from maisons.donnees import charger_donnees
+from maisons.stats import filtrer_par_chambres, prix_moyen
+# Constante (en MAJUSCULES par convention) : chemin du fichier de données
+CHEMIN_DONNEES = "data/maisons.csv"
 
-def charger_donnees(chemin):
-    """"Lire le CSV et renvoie une liste de dictionnaires"""
-    with open(chemin,newline="") as f:
-        return list(csv.DictReader(f))
-def prix_moyen(maisons):
-    """Calcule le prix moyen des maisons."""
-    prix = [float(m["prix"]) for m in maisons]
-    return sum(prix) / len(prix)
+def main():
+    # 1. Charger toutes les maisons depuis le CSV
+    maisons = charger_donnees(CHEMIN_DONNEES)
+    # 2. Afficher le nombre de maisons et leur prix moyen
+    # ":.0f" = afficher le nombre sans décimales
+    print(f"Nombre de maisons : {len(maisons)}")
+    print(f"Prix moyen : {prix_moyen(maisons):.0f}")
+    # 3. Garder les maisons d'au moins 3 chambres et refaire les calculs
+    grandes = filtrer_par_chambres(maisons, 3)
+    print(f"Maisons avec 3 chambres ou plus : {len(grandes)}")
+    print(f"Leur prix moyen : {prix_moyen(grandes):.0f}")
 
-def prix_par_m2(maisons):
-    """Calculons le prix moyen au m2"""
-    total = sum(float(m["prix"]) / float(m["surface_m2"]) for m in maisons)
-    return total / len(maisons)
-
-def prix_min(maisons):
-    """Retourne le prix le plus bas."""
-    return min(float(m["prix"]) for m in maisons)
-
-def prix_max(maisons):
-    """Retourne le prix le plus haut"""
-    return max(float(m["prix"]) for m in maisons)
+# Ce bloc s'exécute seulement quand on lance "python3 main.py",
+# pas quand un autre fichier (par exemple un test) importe main.py
 if __name__ == "__main__":
-    try:
-        maisons = charger_donnees("data/maisons.csv")
-    except FileNotFoundError:
-        print("Erreur : le fichier data/maisons.csv est introuvable.")
-    else:
-        print(f"Nombre de maisons : {len(maisons)}")
-        print(f"Prix moyen : {prix_moyen(maisons):.0f}")
-        print(f"Prix moyen au m2 : {prix_par_m2(maisons):.0f}")
-        print(f"Prix minimum : {prix_min(maisons):.0f}")
-        print(f"Prix maximum : {prix_max(maisons):.0f}")
+    main()
