@@ -1,3 +1,4 @@
+import pytest
 from maisons.stats import filtrer_par_chambres, prix_au_m2, prix_moyen
 
 # Petites données de test écrites à la main : on connaît d'avance
@@ -22,3 +23,8 @@ def test_filtrer_par_chambres():
     resultat = filtrer_par_chambres(MAISONS, 2)
     assert len(resultat) == 1
     assert resultat[0]["prix"] == "200000"
+def test_prix_moyen_liste_vide():
+    # pytest.raises vérifie que le code dans le bloc LÈVE bien une erreur ValueError.
+    # Le test réussit seulement si cette erreur se produit.
+    with pytest.raises(ValueError):
+        prix_moyen([])  
