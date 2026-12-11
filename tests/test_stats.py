@@ -28,3 +28,7 @@ def test_prix_moyen_liste_vide():
     # Le test réussit seulement si cette erreur se produit.
     with pytest.raises(ValueError):
         prix_moyen([])  
+def test_filtrer_par_chambres_aucun_resultat():
+    # Avec 10 chambres, aucune de nos 2 maisons de test ne doit rester
+    resultat = filtrer_par_chambres(MAISONS, 10)
+    assert resultat == []
